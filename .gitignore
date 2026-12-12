@@ -1,0 +1,55 @@
+# Python build artifacts and caches
+__pycache__/
+*.py[oc]
+*.egg-info/
+build/
+dist/
+wheels/
+.pytest_cache/
+.ruff_cache/
+.python-version
+
+# Virtual environments
+.venv*/
+
+# Local recordings, generated output, and external dependencies
+/data
+/ext/
+/logs/
+/output/
+/recordings/
+/fiducial_models/
+
+# Meshes outside the versioned hardware assets
+*.[sS][tT][lL]
+*.[oO][bB][jJ]
+*.[dD][aA][eE]
+meshes/
+!assets/**/meshes/
+!assets/**/*.[sS][tT][lL]
+!assets/**/*.[oO][bB][jJ]
+!assets/**/*.[dD][aA][eE]
+
+# Calibration captures; retain printable targets and intrinsics
+/calibration/*
+!/calibration/checkerboard_*.pdf
+!/calibration/*_intrinsics.json
+/camera_extrinsics.json
+
+# User-supplied rig calibration and mask prompts
+/config/*
+!/config/README.md
+
+# Compiled libraries and external runtime packages
+*.so
+*.so.*
+*.dll
+*.dylib
+*.a
+*.whl
+*.sqsh
+
+# Editor backups and macOS metadata
+*.bak
+*.bak.json
+.DS_Store

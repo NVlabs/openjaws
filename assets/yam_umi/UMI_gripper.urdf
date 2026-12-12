@@ -1,0 +1,249 @@
+<?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+  Handheld UMI gripper: one motor-driven right finger, one fixed finger,
+  camera mount, stereo optical frames, and fingertip TCP. Root is base_link.
+  Mesh paths are relative to this file.
+-->
+
+<robot name="UMI_gripper">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 1.570796"/>
+      <geometry>
+        <mesh filename="meshes/adapter_plate_Body.stl"/>
+      </geometry>
+      <material name="body_color">
+        <color rgba="0.13 0.13 0.15 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 1.570796"/>
+      <geometry>
+        <mesh filename="meshes/adapter_plate_Body.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 1.570796"/>
+      <geometry>
+        <mesh filename="meshes/follower_part1_Body.stl"/>
+      </geometry>
+      <material name="body_color">
+        <color rgba="0.13 0.13 0.15 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 1.570796"/>
+      <geometry>
+        <mesh filename="meshes/follower_part1_Body.stl"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.000000 -0.010000 0.015000" rpy="0 0 3.141593"/>
+      <geometry>
+        <mesh filename="meshes/follower_part3_finger_holder-Body.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="body_color">
+        <color rgba="0.13 0.13 0.15 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.000000 -0.010000 0.015000" rpy="0 0 3.141593"/>
+      <geometry>
+        <mesh filename="meshes/follower_part3_finger_holder-Body.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+    <visual>
+      <!-- Motor envelope; dimensions in metres. -->
+      <origin xyz="0.0199714517995 -0.0104500064699 0.0692000407726" rpy="0 0 1.570796"/>
+      <geometry>
+        <box size="0.0408999994397 0.0286009931006 0.0465581379831"/>
+      </geometry>
+      <material name="body_color">
+        <color rgba="0.13 0.13 0.15 1"/>
+      </material>
+    </visual>
+    <collision>
+      <!-- Motor envelope; dimensions in metres. -->
+      <origin xyz="0.0199714517995 -0.0104500064699 0.0692000407726" rpy="0 0 1.570796"/>
+      <geometry>
+        <box size="0.0408999994397 0.0286009931006 0.0465581379831"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 1.570796"/>
+      <geometry>
+        <mesh filename="meshes/amazon_camera_mount_Body.stl"/>
+      </geometry>
+      <material name="body_color">
+        <color rgba="0.13 0.13 0.15 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 1.570796"/>
+      <geometry>
+        <mesh filename="meshes/amazon_camera_mount_Body.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="1e-4" ixy="0" ixz="0" iyy="1e-4" iyz="0" izz="1e-4"/>
+    </inertial>
+  </link>
+
+  <link name="finger1">
+    <visual>
+      <origin xyz="0.000000 0.000000 0.021500" rpy="3.141593 0.000000 -1.570796"/>
+      <geometry>
+        <mesh filename="meshes/finger_holder_right_partA-Body.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="body_color">
+        <color rgba="0.13 0.13 0.15 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.021500" rpy="3.141593 0.000000 -1.570796"/>
+      <geometry>
+        <mesh filename="meshes/finger_holder_right_partA-Body.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.02"/>
+      <inertia ixx="5e-6" ixy="0" ixz="0" iyy="5e-6" iyz="0" izz="5e-6"/>
+    </inertial>
+  </link>
+
+  <joint name="finger1_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="finger1"/>
+    <origin xyz="0.020000 -0.010000 0.081200" rpy="1.570796 0.000000 0.000000"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="0.034907" effort="1.9" velocity="4.8"/>
+  </joint>
+
+
+
+  <link name="finger1_flex">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/yam_gripper_finger_tpu.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="finger_flexible_color">
+        <color rgba="0.4627 0.7255 0.0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/yam_gripper_finger_tpu.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.01"/>
+      <inertia ixx="2e-6" ixy="0" ixz="0" iyy="2e-6" iyz="0" izz="2e-6"/>
+    </inertial>
+  </link>
+
+  <joint name="finger1_flex_joint" type="fixed">
+    <parent link="finger1"/>
+    <child link="finger1_flex"/>
+    <origin xyz="-0.004000 0.004000 -0.004000" rpy="1.570796 3.141593 0.000000"/>
+  </joint>
+
+
+
+  <link name="stereo_left_optical_frame">
+    <visual>
+      <origin xyz="0 0 -0.0075" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="0.015"/>
+      </geometry>
+      <material name="camera_barrel_color">
+        <color rgba="0.55 0.55 0.58 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0075" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="0.015"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+  </link>
+
+  <joint name="stereo_left_optical_frame_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="stereo_left_optical_frame"/>
+    <origin xyz="-0.030000 -0.059000 0.038300" rpy="0.000000 0.000000 0.000000"/>
+  </joint>
+
+  <link name="stereo_right_optical_frame">
+    <visual>
+      <origin xyz="0 0 -0.0075" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="0.015"/>
+      </geometry>
+      <material name="camera_barrel_color">
+        <color rgba="0.55 0.55 0.58 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0075" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="0.015"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+  </link>
+
+  <joint name="stereo_right_optical_frame_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="stereo_right_optical_frame"/>
+    <origin xyz="0.030000 -0.059000 0.038300" rpy="0.000000 0.000000 0.000000"/>
+  </joint>
+
+  <link name="finger_static">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/get3d_finger-Body.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="body_color">
+        <color rgba="0.13 0.13 0.15 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/get3d_finger-Body.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.02"/>
+      <inertia ixx="5e-6" ixy="0" ixz="0" iyy="5e-6" iyz="0" izz="5e-6"/>
+    </inertial>
+  </link>
+
+  <joint name="finger_static_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="finger_static"/>
+    <origin xyz="0.000500 0.002500 0.066200" rpy="0.000000 0.000000 -1.570796"/>
+  </joint>
+
+  <!-- Tool centre point: on base_link's z axis, at the height of the top of
+       get3d_finger (z = 0.206319 m in base_link).  Orientation matches
+       base_link, which in turn matches stereo_left_optical_frame. -->
+  <link name="tcp"/>
+
+  <joint name="tcp_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="tcp"/>
+    <origin xyz="0.000000 0.000000 0.206319" rpy="0.000000 0.000000 0.000000"/>
+  </joint>
+</robot>

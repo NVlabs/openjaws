@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openjaws"
+version = "0.1.0"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+description = "UMI handheld data collection and stereo SLAM tools"
+readme = "README.md"
+requires-python = ">=3.11"
+# Backend-specific SLAM runtimes are installed separately.
+dependencies = [
+    "numpy",
+]
+
+[project.optional-dependencies]
+# Handheld and trajectory visualization.
+viz = ["viser", "yourdfpy"]
+# OpenRB-150 serial transport for the gripper.
+serial = ["pyserial>=3.5"]
+# OpenCV is installed separately with FFmpeg and GStreamer disabled; see docs/opencv.md.
+calib = ["imageio", "scipy"]
+slam = ["Pillow>=13.0.0", "matplotlib", "scipy"]
+
+[tool.uv.workspace]
+members = ["data-collection"]
+
+[tool.setuptools.packages.find]
+include = ["openjaws*", "slam*"]

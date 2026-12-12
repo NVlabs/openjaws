@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "umi-data-collection"
+version = "0.1.0"
+license = "Apache-2.0"
+description = "Handheld stereo PNG and gripper capture with the single-motor gripper."
+requires-python = ">=3.11"
+dependencies = ["openjaws[serial]", "numpy", "Pillow>=13.0.0"]
+
+[tool.uv.sources]
+openjaws = { workspace = true }
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["umi_datacollect*"]
